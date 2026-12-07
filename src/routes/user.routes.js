@@ -12,7 +12,7 @@ import {
     getWatchHistory
  } from "../controllers/user.controller.js";
 
-import { verifyJWT } from "../middlewares/verifyJWT.middleware.js";
+import { verifyJWT } from "../middlewares/auth.middleware.js";
 import { upload } from "../middlewares/multer.middleware.js";
 
 const router = Router()
@@ -49,11 +49,9 @@ router.route("/update-account").patch(verifyJWT, updateAccountDetails)
 
 router.route("/avatar").patch(verifyJWT, updateUserAvatar)
 
-router.route("/cover-image").patch(verifyJWT, updateUserCoverImage)
-
 router.route("/channel/:username").get(verifyJWT, getUserChannelProfile)
 
-router.route("/watch").get(verifyJWT, getWatchHistory)
+router.route("/history").get(verifyJWT, getWatchHistory)
 
 
 export default router  
