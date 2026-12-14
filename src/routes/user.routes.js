@@ -51,7 +51,7 @@ router.route("/avatar").patch(verifyJWT, updateUserAvatar)
 
 router.route("/channel/:username").get(verifyJWT, getUserChannelProfile)
 
-router.route("/history").get(verifyJWT, getWatchHistory)
+
 
 
 export default router  
